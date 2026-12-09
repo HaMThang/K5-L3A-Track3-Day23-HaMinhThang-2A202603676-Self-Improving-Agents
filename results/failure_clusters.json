@@ -158,7 +158,7 @@
         "task_id": "dev-dedupe-d3da4beb4a"
       }
     ],
-    "hypothesis": "",
+    "hypothesis": "Agent v0 qua test visible nhưng có thể bỏ sót trường hợp phần tử là list khi loại bỏ phần tử trùng, trong khi issue.md yêu cầu hỗ trợ list, giữ thứ tự xuất hiện đầu tiên và đảo ngược kết quả khi được yêu cầu (bằng chứng dev: dev-dedupe-0ca8583033, dev-dedupe-8b4a15e2ea, dev-dedupe-d3da4beb4a đều trượt evaluator với tag edge_order).",
     "key": "dedupe:edge_order",
     "split": "dev",
     "task_ids": [
@@ -242,7 +242,7 @@
         "task_id": "dev-moving-average-fb26dc304b"
       }
     ],
-    "hypothesis": "",
+    "hypothesis": "Agent v0 qua test visible nhưng có thể bỏ sót kiểm tra window <= 0 hoặc window lớn hơn độ dài đầu vào, bao gồm đầu vào rỗng, như mô tả trong issue.md (bằng chứng dev: dev-moving-average-67f4d2b7bd, dev-moving-average-e03ee8f35c, dev-moving-average-fb26dc304b đều trượt evaluator với tag edge_window).",
     "key": "moving_average:edge_window",
     "split": "dev",
     "task_ids": [
