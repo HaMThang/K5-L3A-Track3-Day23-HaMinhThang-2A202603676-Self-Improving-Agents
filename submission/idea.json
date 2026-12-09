@@ -1,8 +1,12 @@
 {
-  "target_cluster": "_(điền)_",
-  "hypothesis": "_(điền)_",
-  "lesson": "_(điền)_",
-  "evidence_task_ids": [],
-  "predicted_delta_pp": null,
-  "predicted_token_change_pct": null
+  "target_cluster": "chunk:edge_empty",
+  "hypothesis": "Agent v0 qua test visible nhưng bỏ sót kiểm tra đầu vào rỗng và size <= 0 như mô tả trong issue.md của các tác vụ chunk thuộc tập dev.",
+  "lesson": "When chunking items into batches, keep the final partial batch and explicitly reject empty input and nonpositive size.",
+  "evidence_task_ids": [
+    "dev-chunk-50ce085b3a",
+    "dev-chunk-5a0b7d48d0",
+    "dev-chunk-f227677edf"
+  ],
+  "predicted_delta_pp": 10.0,
+  "predicted_token_change_pct": 5.0
 }
