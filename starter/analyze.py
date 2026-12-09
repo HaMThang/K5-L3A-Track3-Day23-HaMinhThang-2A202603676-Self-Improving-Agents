@@ -1,4 +1,6 @@
 from dataclasses import dataclass
+import json
+import re
 
 
 class SplitError(ValueError):
@@ -23,7 +25,22 @@ def load_dev_trace(path: str) -> list[dict]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Tác vụ và trace.
     """
-    raise NotImplementedError("TODO T1: load_dev_trace")
+    rows = []
+    with open(path, "r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError("Invalid JSON in trace file") from exc
+            if not isinstance(row, dict):
+                raise ValueError("Trace row must be a JSON object")
+            if row.get("split") != "dev":
+                raise SplitError("Only dev split allowed")
+            rows.append(row)
+    return rows
 
 
 def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
@@ -38,4 +55,38 @@ def cluster_failures(rows: list[dict], min_size: int = 3) -> list[Cluster]:
 
     Xem docs/GUIDE.md § CP1, docs/CONTRACTS.md § Hàm học viên.
     """
-    raise NotImplementedError("TODO T1: cluster_failures")
+    if min_size < 1:
+        raise ValueError("min_size must be at least 1")
+    clusters: dict[str, Cluster] = {}
+    for row in rows:
+        if not isinstance(row, dict) or row.get("split") != "dev":
+            raise SplitError("Only dev split allowed")
+        if row.get("passed") is not False:
+            continue
+        task_id = row.get("task_id")
+        family = row.get("family")
+        if not task_id or not family:
+            continue
+        events = [
+            ev for ev in (row.get("events") or [])
+            if isinstance(ev, dict) and (ev.get("type") == "test_result" or "suite" in ev)
+        ]
+        tags = row.get("failed_tags") or []
+        if not tags:
+            for ev in events:
+                if not ev.get("passed") and ev.get("failed_tags"):
+                    tags = ev["failed_tags"]
+                    break
+        if not tags:
+            continue
+        key = f"{family}:{tags[0]}"
+        if key not in clusters:
+            clusters[key] = Cluster(key=key, task_ids=[], evidence=[])
+        cluster = clusters[key]
+        if task_id not in cluster.task_ids:
+            cluster.task_ids.append(task_id)
+            for ev in events:
+                cluster.evidence.append({"task_id": task_id, "split": "dev", "event": ev})
+    result = [c for c in clusters.values() if len(c.task_ids) >= min_size and len(c.evidence) >= 2]
+    result.sort(key=lambda c: (-len(c.task_ids), c.key))
+    return result
