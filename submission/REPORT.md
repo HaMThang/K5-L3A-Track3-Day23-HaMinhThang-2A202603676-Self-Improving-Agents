@@ -5,7 +5,7 @@
 | Mục | Ghi nhận |
 |---|---|
 | Mode và model thực dùng | _(điền)_ |
-| Lý do chọn ngưỡng trước val | _(điền)_ |
+| Lý do chọn ngưỡng trước val | Chốt ngưỡng theo mức chuẩn trước khi tạo ứng viên để tránh thiên lệch theo kết quả val: `min_net_gain = 4` (tăng ròng tối thiểu +10 pp trên 40 cặp val), `max_broken = 2` (giới hạn số bài bị làm hỏng để tránh cải thiện ròng che lấp hồi quy), `max_protected_broken = 0` và `max_critical = 0` (không chấp nhận làm hỏng bài protected hay lỗi nghiêm trọng), `max_token_increase_pct = 20` (tránh nhồi context), `require_significance = false` với `alpha = 0.10` (vẫn báo p và CI nhưng không chặn cứng theo p-value ở cỡ mẫu 40), `smoke_required = 3` (bắt buộc qua 3/3 smoke trước khi release/rollback). |
 | Có dùng ứng viên mẫu hoặc sửa tay không | _(điền)_ |
 
 ## Bảng từ bằng chứng
